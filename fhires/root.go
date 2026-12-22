@@ -121,6 +121,9 @@ func marshalJSON(t string, r any) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	if len(b) == 2 {
+		return []byte(`{"resourceType":"` + t + `"}`), nil
+	}
 	b = append([]byte(`{"resourceType":"`+t+`",`), b[1:]...)
 	return b, nil
 }

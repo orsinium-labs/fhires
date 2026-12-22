@@ -32,6 +32,13 @@ func TestJSONEncode(t *testing.T) {
 	eq(t, string(raw), `{"resourceType":"Encounter","id":"123","status":"completed"}`)
 }
 
+func TestJSONEncodeEmpty(t *testing.T) {
+	resIn := fhires.Patient{}
+	raw, err := json.Marshal(resIn)
+	noErr(t, err)
+	eq(t, string(raw), `{"resourceType":"Patient"}`)
+}
+
 func TestJSONRoundTrip(t *testing.T) {
 	resIn := fhires.Encounter{
 		ID:     new("123"),
